@@ -1,0 +1,16 @@
+# Build outputs
+dist/
+
+# Runtime state & secrets
+data/
+agent.yaml
+server.yaml
+authorized_keys
+ssh_host_*_key
+*.key
+*.pem
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp

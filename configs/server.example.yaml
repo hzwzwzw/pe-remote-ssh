@@ -1,0 +1,18 @@
+# 服务端监听地址
+listen_addr: ":8080"
+
+# 可选：指定外部工作机访问本服务端的固定前缀 URL（留空则自动根据浏览器请求的 Host 生成）
+# 例如: "http://192.168.10.2:8080"
+public_base_url: ""
+
+# 一次性公私钥有效期（小时），默认 24 小时
+key_ttl_hours: 24
+
+# 状态持久化文件路径（重启后不丢失未过期密钥；设为 "" 则仅存内存）
+state_file: "data/state.json"
+
+# 后台清理过期设备与密钥的间隔（秒）
+cleanup_interval_seconds: 60
+
+# 心跳超时判定阈值（秒）
+online_timeout_seconds: 90

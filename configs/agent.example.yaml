@@ -1,0 +1,52 @@
+# 局域网服务端地址（必填）
+server_url: "http://192.168.1.10:8080"
+
+# Wi-Fi 连接配置（运行在 WinPE / Windows 上时优先调用原生 wlanapi.dll 连接指定 SSID，不可用时回退 netsh wlan）
+wifi:
+  enabled: true
+  ssid: "Repair-LAN-5G"
+  password: "your-wifi-password"
+  # 认证方式: open / WPA2PSK / WPA3SAE
+  auth: "WPA2PSK"
+  # 加密方式: none / AES
+  cipher: "AES"
+  # 可选：指定无线网卡名称（留空则使用默认无线网卡）
+  interface: ""
+  # 等待连接和拿到 IP 的超时秒数
+  timeout_seconds: 30
+  # 如果已插网线且能直接连通服务端，是否跳过 Wi-Fi 连接
+  skip_if_server_reachable: false
+
+# SSH 服务配置
+ssh:
+  # WinPE 默认以 SYSTEM 运行，可直接监听 22 端口；如需避开已有服务可改为 0.0.0.0:2222
+  listen_addr: "0.0.0.0:22"
+  username: "peadmin"
+  # Shell 路径（留空则自动按 pwsh.exe -> powershell.exe -> cmd.exe 探测）
+  # 如 PE 中 pwsh 放在 U 盘或自定义路径，可直接填写例如: "X:\\Tools\\pwsh\\pwsh.exe"
+  shell: ""
+  # 一次性公钥写入路径
+  authorized_keys_path: "authorized_keys"
+  # SSH 主机密钥路径（不存在会自动生成）
+  host_key_path: "ssh_host_ed25519_key"
+  # 是否启动时自动执行 wpeutil disablefirewall（部分 PE 默认开防火墙挡 22 端口）
+  disable_winpe_firewall: true
+
+# 设备标识（可选）
+device:
+  # 自定义备注名，留空则显示主机名
+  name: ""
+  # 可选：手动指定上报的 IP（留空则自动探测面向 server_url 的局域网 IPv4）
+  advertise_ip: ""
+
+# 有新 SSH 连接建立时的本地提示
+notify:
+  console_beep: true
+  windows_popup: true
+  # 同一工作机 IP 仅在首次连接时弹窗/蜂鸣提示（避免 AI Agent 频繁 ssh exec 导致不断弹窗）
+  once_per_ip: true
+  # 仅当 once_per_ip 为 false 时生效：同一工作机 IP 空闲超过该秒数后再次连接才重新提示
+  cooldown_seconds: 300
+
+# 心跳上报周期（秒）
+heartbeat_interval_seconds: 30
